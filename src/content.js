@@ -1,111 +1,148 @@
+import soundprint from './assets/prepared/acoustic-soundprint.webp'
+import emission from './assets/prepared/acoustic-emission.webp'
 import drone from './assets/prepared/drone-survey.webp'
 import robot from './assets/prepared/in-blade.webp'
-import lightning from './assets/prepared/receptor.webp'
-import repair from './assets/prepared/rope-access.webp'
+import backscatter from './assets/prepared/backscatter-scan.webp'
+import deicing from './assets/prepared/infrared-deicing.webp'
 import coastal from './assets/prepared/coastal.webp'
 import ridge from './assets/prepared/ridge.webp'
 import { site } from './site.js'
 
 export const navigation = [
   ['about', '关于我们', 'About'],
-  ['solutions', '解决方案', 'Services'],
+  ['solutions', '核心业务', 'Services'],
   ['technology', '核心技术', 'Technology'],
   ['applications', site.projects.length ? '项目案例' : '应用场景', site.projects.length ? 'Projects' : 'Applications'],
   ['approach', '服务流程', 'Process']
 ]
 
+export const businessLines = [
+  {
+    id: 'monitoring',
+    label: ['监测', 'Monitoring'],
+    kicker: '01 · Monitoring',
+    summary: ['在叶片根部与壳体布置声学传感器，持续跟踪运行声纹并捕捉瞬态声发射事件，在表面形貌变化出现之前感知内部损伤迹象。', 'Acoustic sensors on the blade root and shell track operating soundprints and capture transient acoustic emissions, sensing internal damage signs before they appear on the surface.']
+  },
+  {
+    id: 'inspection',
+    label: ['检测', 'Inspection'],
+    kicker: '02 · Inspection',
+    summary: ['外部由无人机贴近采集表面与接闪器影像，内部由内检小车深入叶腔检查主梁与粘接缝，再以防雷专项核查和背散扫描补齐结构内部的判断依据。', 'Drones survey exterior surfaces and lightning receptors while crawler robots inspect spars and bond lines inside the cavity, complemented by lightning continuity checks and backscatter scanning.']
+  },
+  {
+    id: 'deicing',
+    label: ['除冰', 'De-icing'],
+    kicker: '03 · De-icing',
+    summary: ['面向低温覆冰工况，以非接触红外辐射加热叶片覆冰区域，使冰层界面融化并自然脱落，减少人工登高除冰风险与冬季停机损失。', 'Non-contact infrared radiation heats icy areas of the blade so ice melts at the interface and sheds naturally, reducing rope-access risks and winter downtime.']
+  }
+]
+
 export const services = [
   {
-    id: 'exterior', image: drone,
-    title: ['叶片外部巡检', 'Exterior inspection'],
-    text: ['无人机沿叶片各面采集高清影像，定位前缘侵蚀、表面裂纹与涂层脱落，标记需要近距离复查的位置。', 'A drone photographs each side of the blade. We map leading-edge erosion, cracks and coating loss for closer inspection.'],
-    result: ['缺陷位置图与巡检影像', 'Defect map and inspection photos'],
-    alt: ['无人机靠近风机叶片外表面巡检', 'A drone inspecting the surface of an offshore blade']
+    id: 'soundprint', line: 'monitoring', image: soundprint,
+    title: ['声纹监控', 'Soundprint monitoring'],
+    text: ['在叶根及关键部位采集叶片运行声音并提取声纹特征，为每台风机建立声纹基线；当叶片开裂、前缘剥蚀或表面附着异物引起的声音特征持续偏移时及时提示复查。', 'Operating sound captured near the blade root builds an acoustic baseline per turbine. Persistent feature shifts associated with cracking, erosion or surface deposits are flagged for review.'],
+    result: ['声纹基线档案与异常趋势报告', 'Acoustic baseline profile and trend reports'],
+    alt: ['安装在叶片根部壳体旁的声纹采集探头与监测终端', 'Acoustic soundprint probe and monitoring unit installed near the blade root']
   },
   {
-    id: 'interior', image: robot,
-    title: ['叶片内部检测', 'Interior inspection'],
-    text: ['巡检机器人进入叶片内腔，沿腹板和粘接缝记录结构细节，帮助运维团队判断哪些部位需要进一步检测。', 'An inspection rover records shear webs and bond lines inside the blade, highlighting areas that need further examination.'],
-    result: ['内腔影像与异常位置记录', 'Internal footage and location log'],
-    alt: ['带照明和摄像设备的内腔巡检机器人', 'A camera-equipped rover inside the blade']
+    id: 'emission', line: 'monitoring', image: emission,
+    title: ['声发射监控', 'Acoustic emission monitoring'],
+    text: ['布置在壳体上的声发射传感器阵列捕捉材料内部裂纹萌生与扩展瞬间释放的弹性波，依据多传感器到达时差定位损伤源，从机械与风噪背景中筛出有效事件并分级预警。', 'An array of shell-mounted sensors captures elastic waves released by crack initiation and growth, locating damage sources from arrival times while filtering out operational noise.'],
+    result: ['损伤源定位结果与分级预警记录', 'Damage source locations and graded alert log'],
+    alt: ['布置在叶片复合材料壳体上的声发射传感器阵列', 'Acoustic emission sensor pucks bonded to the composite blade shell']
   },
   {
-    id: 'lightning', image: lightning,
-    title: ['防雷系统检测', 'Lightning protection'],
-    text: ['检查叶片接闪器外观，结合导电通路的检测记录，逐项核对异常点，便于安排检修与复测。', 'We check the condition of lightning receptors and compare continuity readings to flag connections for service or retesting.'],
-    result: ['接闪器状态与检测记录', 'Receptor condition and test record'],
-    alt: ['技术人员检查叶片接闪器', 'A technician checking a lightning receptor']
+    id: 'exterior', line: 'inspection', image: drone,
+    title: ['无人机外部检测', 'Drone exterior inspection'],
+    text: ['无人机沿规划航线贴近叶片各面采集高清影像，覆盖前缘侵蚀、表面裂纹、涂层脱落与接闪器外观状态，按机组、叶片和展向位置归档，形成可追溯的缺陷分布图。', 'Drones fly planned paths along each blade face to photograph leading-edge erosion, cracks, coating loss and lightning receptors, indexed by turbine, blade and span into a defect map.'],
+    result: ['叶片缺陷分布图与高清影像档案', 'Blade defect map and photo archive'],
+    alt: ['无人机贴近风机叶片外表面进行外部检测', 'A drone inspecting the exterior surface of an offshore blade']
   },
   {
-    id: 'repair', image: repair,
-    title: ['叶片维修与维护', 'Blade repair'],
-    text: ['根据缺陷范围和现场条件制定修复计划。完工后在原位置复查，保留修复前后的影像，方便后续跟踪。', 'We plan repairs around the damage and site conditions, then revisit the same location to document the result for future inspections.'],
-    result: ['维修记录与前后对照影像', 'Repair log and comparison photos'],
-    alt: ['绳索作业人员修复海上风机叶片表面', 'A rope access specialist repairing a blade offshore']
+    id: 'interior', line: 'inspection', image: robot,
+    title: ['内检小车检测', 'Robotic interior inspection'],
+    text: ['内检小车从叶根人孔进入叶腔，沿主梁、腹板和壳体粘接缝行进，在照明与高清摄像下记录内腔结构细节，替代人员钻腔作业，把疑点与相邻结构特征一并留存。', 'A crawler robot enters through the root opening and travels along spars, shear webs and bond lines, recording lit high-definition footage without sending people inside the cavity.'],
+    result: ['内腔巡检影像与结构异常位置清单', 'Cavity footage and structural anomaly list'],
+    alt: ['橙色四轮内检小车在叶片内腔行进检测', 'Four-wheel inspection rover driving inside the blade cavity']
+  },
+  {
+    id: 'backscatter', line: 'inspection', image: backscatter,
+    title: ['背散扫描', 'Backscatter scanning'],
+    text: ['针对目视与常规影像难以判断的区域开展便携背散扫描，采集叶片复合材料内部的背散信号并成像，辅助判断分层、脱粘、夹杂等内部缺陷的位置与范围，为维修决策提供依据。', 'Portable backscatter scanning images internal material responses where surface views are inconclusive, helping locate and size delamination, disbonds and inclusions to guide repair decisions.'],
+    result: ['扫描成像图谱与缺陷范围标注', 'Scan images with annotated defect extents'],
+    alt: ['技术人员使用便携扫描设备对叶片表面进行背散扫描', 'Technician scanning a blade surface with a portable backscatter scanner']
+  },
+  {
+    id: 'deicing', line: 'deicing', image: deicing,
+    title: ['自动化红外除冰', 'Automated infrared de-icing'],
+    text: ['利用红外辐射非接触加热叶片覆冰区域，使冰层与表面结合处快速升温融化，冰层在气流或自重作用下剥离脱落，无需人员攀爬叶片或喷洒化学药剂，适用于结冰期集中作业。', 'Infrared radiant panels heat icy areas without contact so ice melts at the bond interface and sheds under airflow or gravity, with no climbing crews or chemical sprays.'],
+    result: ['除冰作业记录与覆冰消除核验影像', 'De-icing operation log and verification images'],
+    alt: ['红外加热阵列照射覆冰叶片使冰层融化脱落', 'Infrared heating array thawing ice on a wind turbine blade']
   }
 ]
 
 export const technology = [
   {
-    title: ['表面影像定位', 'Surface mapping'],
-    text: ['把每张巡检照片对应到机组、叶片、所在面和距叶根的位置。下一次巡检，团队可以回到同一处观察变化。', 'Photos are indexed by turbine, blade, surface and distance from the root so crews can revisit the same spot over time.'],
-    part: ['叶片前缘', 'Leading edge']
+    title: ['声纹与声发射协同感知', 'Soundprint & emission sensing'],
+    text: ['叶根壳体内壁布置声学与声发射传感点位，兼顾连续声纹基线跟踪和瞬态弹性波事件捕捉，在机组正常运行状态下完成数据采集与异常初筛。', 'Soundprint and acoustic-emission points on the inner shell near the root track continuous baselines and transient events while the turbine keeps running.'],
+    part: ['叶根声学传感区', 'Root acoustic zone']
   },
   {
-    title: ['内腔结构观察', 'Inside the shell'],
-    text: ['沿主梁、腹板与壳体的连接区域记录连续影像。把疑点和邻近的结构特征一起保留，便于工程人员复核。', 'Continuous footage captures the interfaces between spars, webs and shell. The surrounding structure provides context for engineering review.'],
-    part: ['腹板与粘接区', 'Web and bond line']
+    title: ['内外协同无人化巡检路径', 'Coordinated robotic paths'],
+    text: ['外检无人机沿叶面规划航线采集表面细节，内检小车沿腹板与主梁行进记录内腔影像，两侧数据统一对应到机组、叶片与展向位置，方便对照复查。', 'Exterior drones and interior crawler robots follow planned routes; both datasets map to turbine, blade and span position for side-by-side review.'],
+    part: ['内腔小车巡检路径', 'In-cavity rover path']
   },
   {
-    title: ['防雷通路核查', 'Lightning path checks'],
-    text: ['把接闪器表面的痕迹和对应的导通检测结果放在一起看，区分需要跟踪的外观变化和需要复测的连接点。', 'We pair receptor photographs with continuity results to distinguish surface marks from connections that require retesting.'],
-    part: ['叶尖接闪器', 'Tip receptor']
+    title: ['前缘扫描成像与红外加热', 'Leading-edge scan & infrared heat'],
+    text: ['在外表面疑点区域开展背散扫描复核内部结构，在覆冰区域用红外阵列非接触加热融冰，同一片前缘作业带贯通精细检测与主动除冰两类场景。', 'Backscatter scans reveal internal structure at suspect spots while infrared arrays thaw icing zones along the same leading-edge band, uniting inspection and de-icing.'],
+    part: ['外表面扫描与加热区', 'Surface scan & heating zone']
   }
 ]
 
 const scenarios = [
   {
-    id: 'offshore', image: coastal, focus: '68% center', service: 0,
+    id: 'offshore', image: coastal, focus: '68% center', service: 2,
     title: ['海上风场', 'Offshore wind farms'],
     kicker: 'OFFSHORE',
     alt: ['蓝绿色海面上风机叶片与运维船', 'Offshore turbine and a service vessel'],
-    text: ['海上作业窗口有限。先用无人机筛查叶片外观，再把登机复检和维修集中到需要处理的位置。', 'When access windows are short, an aerial survey helps crews focus offshore visits on blades that need close inspection or repair.'],
+    text: ['海上作业窗口有限。先用无人机快速筛查叶片外观，对可疑部位再以背散扫描复核内部结构，把登机核查集中在真正需要处理的位置。', 'When offshore windows are short, a drone survey screens blade surfaces and backscatter scanning checks suspect spots before committing crews to a visit.'],
     actions: [
-      ['梳理历史记录，确认需要优先复查的机组。', 'Review the inspection history to prioritize turbines.'],
-      ['结合出海窗口采集叶片影像，按机组归档。', 'Coordinate image capture with offshore access windows.'],
+      ['梳理历史记录与监测提示，确认优先复查的机组。', 'Combine inspection history and monitoring alerts to prioritize turbines.'],
+      ['结合出海窗口安排无人机航线与背散复检点位。', 'Coordinate drone routes and backscatter scan points with access windows.'],
       ['把需登机核查的异常点汇总到同一份作业清单。', 'List the findings that need a hands-on follow-up.']
     ]
   },
   {
-    id: 'onshore', image: ridge, focus: '72% center', service: 3,
+    id: 'onshore', image: ridge, focus: '72% center', service: 5,
     title: ['山地风场', 'Mountain wind farms'],
     kicker: 'ONSHORE',
     alt: ['沿山脊排列的白色风机与山间薄雾', 'Wind turbines on a misty mountain ridge'],
-    text: ['机组沿山脊分布，转场耗时。按线路安排巡检和维修，把每台风机需要的人员、材料与复查内容列清楚。', 'On a ridgeline, travel between turbines takes time. Grouping work by route lets crews plan materials and follow-up checks for each stop.'],
+    text: ['山地机组沿山脊分布、转场耗时，冬季冻雨覆冰突出。日常用无人机与内检小车排查结构损伤，结冰期集中安排自动化红外除冰，按线路组织作业减少往返。', 'Mountain turbines face long travel times and winter icing. Routine drone and rover checks cover structural health, while infrared de-icing runs by route during icing periods.'],
     actions: [
       ['按山路通行条件和机组分布安排巡检顺序。', 'Plan the survey around road access and turbine locations.'],
-      ['对照历史记录，标明有变化的缺陷位置。', 'Compare current and earlier records to locate changes.'],
-      ['按作业线路汇总维修需求，逐台核对完工影像。', 'Group repairs by route and review completion images for each turbine.']
+      ['结合气象结冰预警提前部署红外除冰设备与点位。', 'Stage infrared de-icing units ahead of forecast icing periods.'],
+      ['汇总每台风机的检测与除冰记录，核对作业后叶片状态。', 'Review inspection and de-icing logs and check post-work blade condition.']
     ]
   }
 ]
 export const applications = site.projects.length ? site.projects : scenarios
 export const processSteps = [
   {
-    title: ['现场采集', 'Survey'],
-    text: ['确认机组与叶片编号，记录缺陷位置、现场照片和检测读数。', 'Identify the turbine and blade. Log the location, photographs and readings for each finding.']
+    title: ['监测预警', 'Monitor'],
+    text: ['部署声纹与声发射监测点位，持续采集运行声学数据，识别早期异常并推送预警线索。', 'Deploy soundprint and acoustic-emission points to track operating acoustics and flag early anomalies.']
   },
   {
-    title: ['分析评估', 'Assess'],
-    text: ['对照历史记录梳理变化，列出需要持续观察、复查或维修的部位。', 'Compare past records and identify areas to monitor, recheck or repair.']
+    title: ['检测定位', 'Inspect'],
+    text: ['无人机、内检小车与背散扫描协同作业，确认缺陷类型、位置与范围。', 'Combine drones, interior rovers and backscatter scanning to confirm defect type, location and extent.']
   },
   {
-    title: ['维修复核', 'Repair and verify'],
-    text: ['按计划完成修复，回到同一位置复核，更新叶片的维护记录。', 'Carry out the repairs, verify the same locations and update the maintenance record.']
+    title: ['除冰处置与复核', 'De-ice & verify'],
+    text: ['结冰工况下实施自动化红外除冰；对确认缺陷制定维修复核计划，完工后回到原位复查并更新叶片档案。', 'Apply automated infrared de-icing in icing conditions; carry out planned repairs and revisit the same locations to update the blade record.']
   }
 ]
 export const metrics = site.metrics.length ? site.metrics : [
-  { value: services.length, unit: ['项', ''], label: ['叶片运维服务', 'Blade services'] },
+  { value: services.length, unit: ['项', ''], label: ['专项技术能力', 'Specialized capabilities'] },
   { value: scenarios.length, unit: ['类', ''], label: ['典型风场环境', 'Wind farm settings'] },
-  { value: processSteps.length, unit: ['步', ''], label: ['从巡检到复核', 'Steps from survey to review'] }
+  { value: processSteps.length, unit: ['步', ''], label: ['监测到处置闭环', 'Steps in the closed loop'] }
 ]

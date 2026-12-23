@@ -9,6 +9,13 @@ const script = page.match(/<script[^>]+src="([^"]+)"/)[1]
 const base = 'https://local.test/'
 const bundle = read(script).replaceAll('import.meta.url', JSON.stringify(new URL(script,base).href))
 const tick = () => new Promise(resolve => setTimeout(resolve, 25))
+async function until(check) {
+  for (let i = 0; i < 50; i++) {
+    if (check()) return
+    await new Promise(resolve => setTimeout(resolve, 30))
+  }
+  assert.ok(check(), 'DOM condition not reached within timeout')
+}
 async function exercise(width,height,reduced=false) {
   const errors=[]
   const events = new VirtualConsole()
@@ -62,21 +69,25 @@ async function exercise(width,height,reduced=false) {
       await tick()
       assert.equal(find('.menu-toggle').getAttribute('aria-expanded'),'false')
     }
-    if(width>=960 && height>=690 && !reduced){
-      assert.equal(list('[role=tab]').length,4)
-      list('[role=tab]')[2].click()
-      await tick()
-      assert.equal(list('[role=tab]')[2].getAttribute('aria-selected'),'true')
-      assert.ok(list('[role=tabpanel] img').some(img=>img.alt.includes('接闪器')))
-      list('[role=tab]')[2].dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}))
-      await tick()
-      assert.equal(doc.activeElement.id,'tab-repair')
-    } else {
-      assert.equal(list('.services-static article').length,4)
-    }
+    const tabs = list('[role=tab]')
+    assert.equal(tabs.length,3)
+    assert.equal(list('.line-card').length,2)
+    tabs[1].click()
+    await until(() => list('.line-card').length === 3)
+    assert.equal(tabs[1].getAttribute('aria-selected'),'true')
+    assert.ok(list('.line-card img').some(img=>img.alt.includes('小车')))
+    tabs[1].dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}))
+    await until(() => list('.line-card').length === 1)
+    assert.equal(doc.activeElement.id,'tab-deicing')
+    find('.line-card .consult').click()
+    await tick()
+    assert.ok(find('dialog[open]'))
+    assert.ok(find('dialog select').selectedOptions[0].textContent.includes('除冰'))
+    find('dialog .close').click()
+    assert.ok(!find('dialog[open]'))
     list('.probe')[2].click()
     await tick()
-    assert.equal(find('.blueprint figcaption').textContent,'叶尖接闪器')
+    assert.equal(find('.blueprint figcaption').textContent,'外表面扫描与加热区')
     assert.equal(list('.detail-list button')[2].getAttribute('aria-expanded'),'true')
     if(list('.filters button').length===2 && list('.filters button')[1].textContent==='山地风场') {
       list('.filters button')[1].click()
@@ -84,7 +95,7 @@ async function exercise(width,height,reduced=false) {
       assert.equal(find('.explain h3').textContent,'山地风场')
       find('.location-info button').click()
       await tick()
-      assert.equal(find('dialog select').value,'3')
+      assert.ok(find('dialog select').selectedOptions[0].textContent.includes('除冰'))
       assert.equal(find('dialog .context').textContent,'山地风场')
     } else {
       find('.contact-actions button').click()
@@ -106,6 +117,7 @@ async function exercise(width,height,reduced=false) {
     await tick()
     assert.equal(doc.documentElement.lang,'en')
     assert.match(find('h1').textContent,/for every blade/)
+    assert.ok(list('.business-tabs button').some(b=>b.textContent.includes('De-icing')))
     assert.ok(!find('[href*="example.com"]'))
     assert.equal(errors.length,0,errors.map(e=>String(e.stack||e)).join('\n'))
     console.log('PASS DOM',width,height,reduced?'reduced motion':'standard motion')

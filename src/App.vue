@@ -76,7 +76,7 @@ onUnmounted(() => {
               <span class="line"><span>{{ en?'A longer life':'让每一片叶片' }}</span></span>
               <span class="line"><span>{{ en?'for every blade.':'运行得更远。' }}</span></span>
             </h1>
-            <p class="tagline">{{ en?'Wind turbine blade inspection, testing and repair.':'风机叶片巡检、检测与维修一体化服务' }}</p>
+            <p class="tagline">{{ en?'Wind turbine blade monitoring, inspection and de-icing.':'风机叶片监测、检测与除冰一体化服务' }}</p>
             <div class="hero-action">
               <a class="pill mint" href="#solutions">{{ en?'Explore services':'探索解决方案' }}
                 <svg viewBox="0 0 20 20" width="18" height="18" class="icon" aria-hidden="true"><path d="M4.5 7.4 10 13l5.5-5.6"/></svg>
@@ -96,7 +96,7 @@ onUnmounted(() => {
           <p class="kicker">{{ en?'Our focus':'About us' }}</p>
           <div>
             <h2 id="about-title">{{ en?'One blade,':'风在向前，' }}<br><span>{{ en?'a continuous record.':'我们守护每一次转动。' }}</span></h2>
-            <p>{{ en?'Wind Intelligence brings drone surveys, internal inspections, lightning protection checks and blade repair into a single maintenance record. Wind farm teams can see where damage starts, what has changed and which blade needs attention next.':'远风科技专注于风机叶片的巡检、检测与维修。我们把无人机拍下的表面细节、叶片内腔的影像和维修记录放到一起，帮助风场运维团队看清缺陷在哪里、发生了什么变化、下一步该做什么。' }}</p>
+            <p>{{ en?'Wind Intelligence focuses on blade monitoring, inspection and de-icing. We combine soundprint and acoustic-emission monitoring, drone and interior rover inspections, backscatter scanning and automated infrared de-icing so wind farm teams can spot early damage, locate internal and surface defects, and manage winter icing safely.':'远风科技专注于风机叶片的监测、检测与除冰。我们把声纹与声发射在线监控、无人机与内检小车协同的无人化检测、背散扫描和自动化红外除冰连成一体，帮助风场运维团队提前感知早期损伤、看清内外缺陷位置，并安全高效地应对冬季覆冰。' }}</p>
           </div>
         </div>
         <dl class="metrics">
@@ -116,7 +116,7 @@ onUnmounted(() => {
           <ol class="steps">
             <li v-for="(step,i) in processSteps" :key="i">
               <svg class="icon" viewBox="0 0 48 48" aria-hidden="true">
-                <g v-if="i===0"><path d="M5 17V6h11m16 0h11v11m0 14v11H32m-16 0H5V31"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="5"/></g>
+                <g v-if="i===0"><path d="M8 19v10m8-17v24m8-31v38m8-31v24m8-17v10"/></g>
                 <g v-else-if="i===1"><circle cx="21" cy="20" r="16"/><path d="m33 32 11 11M13 24v-5m8 5V11m8 13v-8"/></g>
                 <g v-else><path d="M31 7h9v36H8V7h9M17 5h14v7H17zM16 26l6 6 11-12"/></g>
               </svg>
